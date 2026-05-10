@@ -1,9 +1,13 @@
+// 加载环境变量
+import dotenv from 'dotenv'
+dotenv.config()
+
 // 配置管理
 export const config = {
   // APIMart API配置
   apimart: {
     baseUrl: 'https://api.apimart.ai/v1',
-    apiKey: 'sk-Q8nebt52LHbFFnqebCID7XUbBdrxUTNwfVqAVd2KL88fQPel',
+    apiKey: process.env.APIMART_API_KEY || 'sk-Q8nebt52LHbFFnqebCID7XUbBdrxUTNwfVqAVd2KL88fQPel',
     models: {
       gpt4o: 'gpt-4o',
       gpt4oMini: 'gpt-4o-mini',

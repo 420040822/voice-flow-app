@@ -1,0 +1,39 @@
+# VoiceFlow Docker部署
+
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: voiceflow-backend
+    restart: always
+    ports:
+      - "3001:3001"
+    environment:
+      - APIMART_API_KEY=${APIMART_API_KEY}
+      - COZE_API_KEY=${COZE_API_KEY}
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    networks:
+      - voiceflow-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: voiceflow-frontend
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - backend
+    networks:
+      - voiceflow-network
+
+networks:
+  voiceflow-network:
+    driver: bridge

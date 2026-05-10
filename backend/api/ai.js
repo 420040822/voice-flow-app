@@ -61,7 +61,8 @@ ${text}`
             content: prompts[type]
           }
         ],
-        temperature: 0.7
+        temperature: 0.7,
+        stream: false
       })
     })
 
@@ -158,7 +159,8 @@ ${content}`
             content: docPrompts[docType] || docPrompts.report
           }
         ],
-        temperature: 0.7
+        temperature: 0.7,
+        stream: false
       })
     })
 
